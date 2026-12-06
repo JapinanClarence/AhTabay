@@ -1,8 +1,9 @@
 import { SearchField } from "@/components/ui/SearchField";
-import { colors, fonts, space } from "@/constants/theme";
+import { colors, radius, space } from "@/constants/theme";
+import { typography } from "@/constants/typography";
 import { MapPin } from "lucide-react-native";
 import { useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
   useSafeAreaInsets,
   type EdgeInsets,
@@ -16,27 +17,71 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.hero}>
+      <View>
         <Image
           source={require("@/assets/images/davao-coastal.jpeg")}
           resizeMode="cover"
           style={styles.bgImage}
         />
-        <View style={styles.container}>
+        <View style={styles.hero}>
           <View style={styles.heading}>
             {/* Icons take colors as props, not styles */}
             <MapPin size={20} color={colors.text.inverse} />
-            <Text style={styles.headingText}>Lupon, Davao Oriental</Text>
+            <Text style={[typography.label, { color: colors.text.inverse }]}>
+              Lupon, Davao Oriental
+            </Text>
           </View>
-          <Text style={styles.subheading}>Plan your next adventures!</Text>
-
-          <SearchField
-            placeholder="Where do you want to go?"
-            value={query}
-            onChangeText={setQuery}
-          />
+          <Text
+            style={[typography.sectionHeading, { color: colors.text.inverse }]}
+          >
+            Easily discover, plan, and expolore top destinations.
+          </Text>
+          <View>
+            <SearchField
+              placeholder="Where do you want to go?"
+              value={query}
+              onChangeText={setQuery}
+            />
+          </View>
         </View>
       </View>
+      <View style={styles.container}>
+        <Text
+          style={[
+            typography.cardHeading,
+            { color: colors.text.primary, marginBottom: space[2] },
+          ]}
+        >
+          Discover places
+        </Text>
+        <Text>See all</Text>
+      </View>
+      <ScrollView
+        horizontal={true}
+        contentContainerStyle={styles.imageRows}
+        showsHorizontalScrollIndicator={false}
+      >
+        <Image
+          source={require("@/assets/images/davao-coastal.jpeg")}
+          resizeMode="cover"
+          style={styles.cardImage}
+        />
+        <Image
+          source={require("@/assets/images/sleeping-dino.jpeg")}
+          resizeMode="cover"
+          style={styles.cardImage}
+        />
+        <Image
+          source={require("@/assets/images/pujada.jpeg")}
+          resizeMode="cover"
+          style={styles.cardImage}
+        />
+        <Image
+          source={require("@/assets/images/davao-coastal.jpeg")}
+          resizeMode="cover"
+          style={styles.cardImage}
+        />
+      </ScrollView>
     </View>
   );
 }
@@ -47,11 +92,14 @@ const createStyles = (insets: EdgeInsets) =>
       flex: 1,
       backgroundColor: colors.surface.canvas,
     },
+    hero: {
+      gap: space[5],
+      paddingHorizontal: space[5],
+      paddingBottom: space[5],
+    },
     container: {
       paddingHorizontal: space[5],
-    },
-    hero: {
-      height: 300,
+      paddingTop: space[5],
     },
     bgImage: {
       ...StyleSheet.absoluteFill,
@@ -63,17 +111,14 @@ const createStyles = (insets: EdgeInsets) =>
       alignItems: "center",
       gap: space[2],
       paddingTop: insets.top + space[3], // dynamic value
-      marginBottom: space[5],
     },
-    headingText: {
-      flexShrink: 1, // lets long place names wrap
-      fontFamily: fonts.bold, // sets the weight
-      fontSize: 20,
-      color: colors.text.inverse,
+    cardImage: {
+      width: 200,
+      height: 200,
+      borderRadius: radius.card,
     },
-    subheading: {
-      fontFamily: fonts.medium,
-      fontSize: 15,
-      color: colors.text.inverse,
+    imageRows: {
+      paddingHorizontal: space[5],
+      gap: space[5],
     },
   });
