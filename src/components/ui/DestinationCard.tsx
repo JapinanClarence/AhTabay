@@ -1,9 +1,10 @@
 import { colors, fonts, radius, space } from "@/constants/theme";
 import { tabularNumbers, typography } from "@/constants/typography";
-import { BlurTargetView, BlurView } from "expo-blur";
+import { BlurTargetView } from "expo-blur";
 import { Image, type ImageSource } from "expo-image";
 import { MapPin, Star } from "lucide-react-native";
 import { useRef, type ComponentRef } from "react";
+import { ProgressiveBlur } from "./ProgressiveBlur";
 import {
   Platform,
   Pressable,
@@ -34,6 +35,11 @@ export type DestinationCardProps = {
   borderRadius?: number;
   /** Blur strength behind the text panel, 1-100. Default 40. */
   blurIntensity?: number;
+  /**
+   * Height (dp) of the zone above the text where the blur fades in, so the
+   * glass has no hard top edge. Longer = softer. Default 80.
+   */
+  fadeHeight?: number;
   /** Tap handler. Omit for a non-interactive card. */
   onPress?: () => void;
   accessibilityLabel?: string;
@@ -42,12 +48,10 @@ export type DestinationCardProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-const PANEL_INSET = space[2];
-
 /**
  * Photo-led destination card with a frosted-glass text panel.
  *
- * The title and location sit on a blurred, lightly tinted panel instead of a
+ * The title and location sit on a blur that fades in from the photo, instead of a
  * dark gradient, so the photo stays bright while the text remains readable.
  * Size is fully controlled by `width`, `height` (or `aspectRatio`).
  *
@@ -71,6 +75,7 @@ export function DestinationCard({
   aspectRatio,
   borderRadius = radius.card,
   blurIntensity = 40,
+  fadeHeight = space[10] * 2,
   onPress,
   accessibilityLabel,
   accessibilityHint,
@@ -121,16 +126,13 @@ export function DestinationCard({
         />
       </BlurTargetView>
 
-      <View style={[styles.panel]}>
-        <BlurView
+      <View>
+        {/* Extends above the text and fades in, so there is no visible seam. */}
+        <ProgressiveBlur
           blurTarget={blurTarget}
-          blurMethod="dimezisBlurViewSdk31Plus"
-          // tint="dark"
           intensity={blurIntensity}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, { top: -fadeHeight }]}
         />
-        {/* Light brand tint keeps contrast on bright photos, no gradient. */}
-        <View style={[StyleSheet.absoluteFill, styles.tint]} />
 
         <View style={styles.content}>
           <Text
@@ -198,16 +200,6 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.9,
     transform: [{ scale: 0.99 }],
-  },
-  panel: {
-    // margin: PANEL_INSET,
-    overflow: "hidden",
-    // borderWidth: StyleSheet.hairlineWidth * 2,
-    // borderColor: "rgba(255, 255, 255, 0.35)",
-  },
-  tint: {
-    // Deep Forest at low opacity: brand-aligned and avoids a gray wash.
-    backgroundColor: "rgba(24, 62, 67, 0.28)",
   },
   content: {
     paddingHorizontal: space[3],
