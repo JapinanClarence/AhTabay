@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/Button";
+import { DestinationCard } from "@/components/ui/DestinationCard";
 import { colors, radius, space } from "@/constants/theme";
 import { typography } from "@/constants/typography";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function Discover() {
   return (
@@ -31,25 +32,33 @@ export default function Discover() {
         contentContainerStyle={styles.imageRows}
         showsHorizontalScrollIndicator={false}
       >
-        <Image
-          source={require("@/assets/images/siargo sugba lagoon.jpeg")}
-          resizeMode="cover"
-          style={styles.cardImage}
+        <DestinationCard
+          image={require("@/assets/images/siargo sugba lagoon.jpeg")}
+          title="Sugba Lagoon"
+          location="Siargo"
+          blurIntensity={10}
+          rating={5}
         />
-        <Image
-          source={require("@/assets/images/sleeping-dino.jpeg")}
-          resizeMode="cover"
-          style={styles.cardImage}
+        <DestinationCard
+          image={require("@/assets/images/sleeping-dino.jpeg")}
+          title="Sleeping Dino"
+          location="Mati City"
+          blurIntensity={10}
+          rating={3}
         />
-        <Image
-          source={require("@/assets/images/pujada.jpeg")}
-          resizeMode="cover"
-          style={styles.cardImage}
+        <DestinationCard
+          image={require("@/assets/images/pujada.jpeg")}
+          title="Pujada"
+          location="Mati City"
+          blurIntensity={10}
+          rating={4.5}
         />
-        <Image
-          source={require("@/assets/images/davao-coastal.jpeg")}
-          resizeMode="cover"
-          style={styles.cardImage}
+        <DestinationCard
+          image={require("@/assets/images/davao-coastal.jpeg")}
+          title="Davao Coastal"
+          location="Davao City"
+          blurIntensity={10}
+          rating={4}
         />
       </ScrollView>
     </>
