@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import { SearchField } from "@/components/ui/SearchField";
 import { colors, radius, space } from "@/constants/theme";
 import { typography } from "@/constants/typography";
@@ -45,7 +46,16 @@ export default function HomeScreen() {
           </View>
         </View>
       </View>
-      <View style={styles.container}>
+      <View
+        style={[
+          styles.container,
+          {
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          },
+        ]}
+      >
         <Text
           style={[
             typography.cardHeading,
@@ -54,7 +64,7 @@ export default function HomeScreen() {
         >
           Discover places
         </Text>
-        <Text>See all</Text>
+        <Button title="See all" variant="link" />
       </View>
       <ScrollView
         horizontal={true}
