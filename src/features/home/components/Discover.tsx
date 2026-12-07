@@ -1,66 +1,42 @@
-import { Button } from "@/components/ui/Button";
 import { DestinationCard } from "@/components/ui/DestinationCard";
-import { colors, radius, space } from "@/constants/theme";
-import { typography } from "@/constants/typography";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Tabs } from "@/components/ui/Tabs";
+import { radius, space } from "@/constants/theme";
+import { destinationsData } from "@/data/mock/destinations";
+import { useState } from "react";
+import { FlatList, StyleSheet, View } from "react-native";
 
 export default function Discover() {
+  const [category, setCategory] = useState("all");
+
   return (
     <>
-      <View
-        style={[
-          styles.container,
-          {
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-          },
-        ]}
-      >
-        <Text
-          style={[
-            typography.cardHeading,
-            { color: colors.text.primary, marginBottom: space[2] },
+      <View style={[styles.container]}>
+        <Tabs
+          accessibilityLabel="Discover Places"
+          value={category}
+          onChange={setCategory}
+          items={[
+            { value: "all", label: "All" },
+            { value: "popular", label: "Popular" },
+            { value: "recommendations", label: "Recommendations" },
           ]}
-        >
-          Discover places
-        </Text>
-        <Button title="See all" variant="link" />
+        />
       </View>
-      <ScrollView
-        horizontal={true}
+      <FlatList
         contentContainerStyle={styles.imageRows}
         showsHorizontalScrollIndicator={false}
-      >
-        <DestinationCard
-          image={require("@/assets/images/siargo sugba lagoon.jpeg")}
-          title="Sugba Lagoon"
-          location="Siargo"
-          blurIntensity={10}
-          rating={5}
-        />
-        <DestinationCard
-          image={require("@/assets/images/sleeping-dino.jpeg")}
-          title="Sleeping Dino"
-          location="Mati City"
-          blurIntensity={10}
-          rating={3}
-        />
-        <DestinationCard
-          image={require("@/assets/images/pujada.jpeg")}
-          title="Pujada"
-          location="Mati City"
-          blurIntensity={10}
-          rating={4.5}
-        />
-        <DestinationCard
-          image={require("@/assets/images/davao-coastal.jpeg")}
-          title="Davao Coastal"
-          location="Davao City"
-          blurIntensity={10}
-          rating={4}
-        />
-      </ScrollView>
+        horizontal={true}
+        data={destinationsData}
+        keyExtractor={(item) => item.title}
+        renderItem={({ item }) => (
+          <DestinationCard
+            image={item.image}
+            title={item.title}
+            location={item.location}
+            rating={item.rating}
+          />
+        )}
+      />
     </>
   );
 }
@@ -76,7 +52,7 @@ const styles = StyleSheet.create({
     gap: space[5],
   },
   container: {
-    paddingHorizontal: space[5],
-    paddingTop: space[5],
+    // paddingHorizontal: space[5],
+    paddingBlock: space[2],
   },
 });
