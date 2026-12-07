@@ -1,8 +1,9 @@
 import { colors } from "@/constants/theme";
+import Categories from "@/features/home/components/Categories";
 import Discover from "@/features/home/components/Discover";
 import Hero from "@/features/home/components/Hero";
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
@@ -11,10 +12,11 @@ export default function HomeScreen() {
   const [query, setQuery] = useState("");
 
   return (
-    <View style={styles.screen}>
+    <ScrollView style={styles.screen}>
       <Hero />
       <Discover />
-    </View>
+      <Categories />
+    </ScrollView>
   );
 }
 
