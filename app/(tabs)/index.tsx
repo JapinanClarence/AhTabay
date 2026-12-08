@@ -14,8 +14,8 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.screen}>
       <Hero />
-      <Discover />
       <Categories />
+      <Discover />
     </ScrollView>
   );
 }

@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/Button";
 import CategoriesCard from "@/components/ui/CategoriesCard";
 import { colors, space } from "@/constants/theme";
 import { typography } from "@/constants/typography";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { categoriesData } from "@/data/mock/categories";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export default function Categories() {
   return (
@@ -27,16 +28,16 @@ export default function Categories() {
           <Button title="See all" variant="link" />
         </View>
       </View>
-      <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: space[5],
-        }}
-      >
-        <CategoriesCard
-          image={require("@/assets/images/pujada.jpeg")}
-          label="Mountains"
-        />
-      </ScrollView>
+      <FlatList
+        contentContainerStyle={styles.categoriesRow}
+        showsHorizontalScrollIndicator={false}
+        horizontal={true}
+        data={categoriesData}
+        keyExtractor={(item) => item.label}
+        renderItem={({ item }) => (
+          <CategoriesCard image={item.image} label={item.label} />
+        )}
+      />
     </View>
   );
 }
@@ -45,5 +46,9 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: space[5],
     paddingBlock: space[2],
+  },
+  categoriesRow: {
+    paddingHorizontal: space[5],
+    gap: space[3],
   },
 });
