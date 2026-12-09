@@ -13,10 +13,7 @@ import { getTripCardModel } from "../utils/tripCard";
  */
 export default function CurrentTrip() {
   const router = useRouter();
-  const model = useMemo(
-    () => getTripCardModel(currentTripData, MOCK_NOW),
-    [],
-  );
+  const model = useMemo(() => getTripCardModel(currentTripData, MOCK_NOW), []);
 
   if (!model) return null;
 
@@ -39,6 +36,6 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: space[5],
     paddingTop: space[5],
-    paddingBottom: space[2],
+    // paddingBottom: space[2],
   },
 });
